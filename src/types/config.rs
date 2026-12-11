@@ -93,7 +93,6 @@ pub struct HassDevice {
     pub name: String,
     pub area_id: Option<String>,
     pub configuration_url: Option<String>,
-    pub connections: Vec<(String, String)>,
     pub disabled_by: Option<String>,
     pub entry_type: Option<String>,
     pub hw_version: Option<String>,
