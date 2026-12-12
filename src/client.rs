@@ -187,15 +187,12 @@ impl HassClient {
 
     pub async fn get_device_registry(&mut self) -> HassResult<Vec<HassDevice>> {
         let id = get_last_seq(&self.last_sequence).expect("could not read the Atomic value");
-		dbg!(id);
 
         let config_req = Command::GetConfig(Ask {
             id,
             msg_type: "config/device_registry/list",
         });
-		dbg!(&config_req);
         let response = self.command(config_req).await?;
-		dbg!(&response);
 
         match response {
             Response::Result(data) => match data.success {
@@ -417,7 +414,6 @@ impl HassClient {
     //used to send commands and receive responses from the gateway
     pub(crate) async fn command(&mut self, cmd: Command) -> HassResult<Response> {
         //transform to TungsteniteMessage to be sent to WebSocket
-        dbg!(&cmd);
         let cmd_tungstenite = cmd.to_tungstenite_message();
 
         // Send the auth command to gateway
@@ -440,12 +436,11 @@ impl HassClient {
     pub(crate) async fn ws_receive(&mut self) -> HassResult<Response> {
         #[cfg(feature = "use-tokio")]
         match self.from_gateway.recv().await {
-            Some(Ok(item)) => match dbg!(item) {
+            Some(Ok(item)) => match item {
                 TungsteniteMessage::Text(data) => {
                     //Serde: The tag identifying which variant we are dealing with is now inside of the content,
                     // next to any other fields of the variant
 
-                    dbg!(&data);
                     let payload: Result<Response, HassError> = serde_json::from_str(&data)
                         .map_err(|err| HassError::UnableToDeserialize(err));
 
@@ -468,7 +463,6 @@ impl HassClient {
                     //Serde: The tag identifying which variant we are dealing with is now inside of the content,
                     // next to any other fields of the variant
 
-                    dbg!(&data);
                     let payload: Result<Response, HassError> =
                         serde_json::from_str(&data).map_err(|_| HassError::UnknownPayloadReceived);
 
