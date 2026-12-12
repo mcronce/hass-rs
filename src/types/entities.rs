@@ -35,7 +35,6 @@ pub struct HassEntity {
     pub disabled_by: Option<String>,
     pub entity_category: Option<String>,
     pub entity_id: String,
-    pub has_entity_name: bool,
     pub hidden_by: Option<String>,
     pub icon: Option<String>,
     pub id: String,
